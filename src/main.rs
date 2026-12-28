@@ -1,3 +1,5 @@
+mod word_picker;
+
 fn main() {
-    println!("Hello, world!");
+    println!("{}", word_picker::get_word());
 }
