@@ -19,7 +19,7 @@ pub fn get_user_guess() -> char {
         }
         else {
             final_guess = cleaned_input.chars().next().expect("Error while extracting input.");
-            
+
             guess_was_fine = final_guess.is_alphabetic();
         }
     }
@@ -34,6 +34,9 @@ pub fn print_game_state(word: &String, wrong_guesses: &Vec<char>, right_guesses:
     }
     
     println!();
+    render_stickman(wrong_guesses.iter().count());
+
+    println!();
     print!("Your word so far is: ");
     for c in word.chars() {
         if right_guesses.contains(&c) {
@@ -43,6 +46,31 @@ pub fn print_game_state(word: &String, wrong_guesses: &Vec<char>, right_guesses:
             print!("_");
         }
     }
-    
+
     println!();
 }
+
+fn render_stickman(misses: usize) {
+    println!("+-----+");
+    
+    //First miss draws the head
+    if misses > 0 { println!("|  O  |") }
+    else { println!("|     |") }
+    
+    let left_arm = if misses > 2 { "-" } else { " " };
+    let torso = if misses > 1 { "|" } else { " " };
+    let right_arm = if misses > 3 { "-" } else { " " };
+    println!("| {}{}{} |", left_arm, torso, right_arm);
+    
+    let left_leg = if misses > 4 { "/" } else { " " };
+    let right_leg = if misses > 5 { "\\" } else { " " };
+    println!("| {} {} |", left_leg, right_leg);
+    
+    println!("+-----+");
+}
+
+/*
+ *   O
+ *  -|-
+ *  / \
+ */
